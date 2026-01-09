@@ -422,11 +422,11 @@ function renderRace(varName, serieName, topN) {
     },
     height: 620,
     // FIX: margens fixas (evita reflow/deslocamento)
-    margin: { l: 260, r: 10, t: 70, b: 170 },
+    margin: { l: 260, r: 10, t: 70, b: 190 },
     separators: ".,",
     xaxis: {
       title: "",
-        ticklabelposition: "inside", title_standoff: 20,
+        ticklabelposition: "outside", title_standoff: 20,
       tickformat: ",.0f",
       range: [0, xMax],
       fixedrange: true
@@ -440,7 +440,7 @@ function renderRace(varName, serieName, topN) {
     updatemenus: [{
       type: "buttons",
       direction: "left",
-      x: 0.02, y: -0.12,
+      x: 0.02, y: -0.18,
       xanchor: "left", yanchor: "bottom",
       showactive: false,
       buttons: [
@@ -450,12 +450,12 @@ function renderRace(varName, serieName, topN) {
     }],
     sliders: [{
       active: 0,
-      x: 0.30, y: -0.12, len: 0.68,
+      x: 0.30, y: -0.18, len: 0.68,
       xanchor: "left", yanchor: "bottom",
       currentvalue: { prefix: "Ano: " , visible: false},
       pad: { t: 8, b: 0 },
       steps: years.map(y => ({
-        label: String(y),
+        label: "",
         method: "animate",
         args: [[String(y)], { mode: "immediate", frame: { duration: 0, redraw: true }, transition: { duration: 0 } }]
       }))
